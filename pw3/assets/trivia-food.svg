@@ -1,0 +1,10 @@
+<svg width="150" height="150" viewBox="0 0 150 150" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bowl of food with chopsticks">
+  <rect width="150" height="150" rx="10" fill="#FFECEC"/>
+  <circle cx="75" cy="84" r="43" fill="#FFFFFF" stroke="#E5C4C4" stroke-width="3"/>
+  <path d="M40 84c0 20 15 33 35 33s35-13 35-33H40Z" fill="#F4A261"/>
+  <path d="M47 84c0 15 12 25 28 25s28-10 28-25" stroke="#D9823F" stroke-width="3"/>
+  <path d="M58 70c4-8 12-8 16 0M76 70c4-8 12-8 16 0" stroke="#E76F51" stroke-width="4" stroke-linecap="round"/>
+  <path d="M96 33 70 61M106 39 80 67" stroke="#8A5A2B" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="44" cy="52" r="3" fill="#E76F51"/>
+  <circle cx="54" cy="40" r="2" fill="#F4A261"/>
+</svg>

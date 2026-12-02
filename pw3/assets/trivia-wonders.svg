@@ -1,0 +1,9 @@
+<svg width="150" height="150" viewBox="0 0 150 150" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pyramids and ancient ruins">
+  <rect width="150" height="150" rx="10" fill="#FDF3E3"/>
+  <circle cx="112" cy="40" r="13" fill="#F4A261"/>
+  <path d="M18 118 66 44l48 74H18Z" fill="#E2B171" stroke="#B07D3A" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M66 44v74M42 81h48" stroke="#B07D3A" stroke-width="3"/>
+  <path d="M96 118 118 82l24 36H96Z" fill="#CB9653" stroke="#A9743C" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M24 126h102" stroke="#8A5A2B" stroke-width="5" stroke-linecap="round"/>
+  <path d="M30 42c4-6 11-8 17-5M34 52c3-4 8-5 12-3" stroke="#F4A261" stroke-width="3" stroke-linecap="round"/>
+</svg>
