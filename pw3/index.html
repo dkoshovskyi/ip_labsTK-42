@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="World Trivia — a simple multi-section company website with trivia categories, scores, a daily puzzle and a contact form.">
+    <title>World Trivia — Test your knowledge</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!-- Site header with navigation -->
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="site-logo" href="#home">World<span>Trivia</span></a>
+
+            <nav aria-label="Main navigation">
+                <ul class="nav-list">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#trivia">Trivia</a></li>
+                    <li><a href="#categories">Categories</a></li>
+                    <li><a href="#scores">Scores</a></li>
+                    <li><a href="#subscribe">Subscribe</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main">
+
+        <!-- Home -->
+        <section id="home" class="section home">
+            <h1>World Trivia</h1>
+            <p>
+                World Trivia is a place for curious people. Explore flags, capitals, history,
+                geography and science through short quizzes, daily puzzles and friendly
+                competitions with players from all over the world.
+            </p>
+
+            <ul class="home__stats" aria-label="World Trivia in numbers">
+                <li class="stat">
+                    <strong>2 000+</strong>
+                    <span>questions</span>
+                </li>
+                <li class="stat">
+                    <strong>40</strong>
+                    <span>countries</span>
+                </li>
+                <li class="stat">
+                    <strong>15 000</strong>
+                    <span>players</span>
+                </li>
+            </ul>
+        </section>
+
+        <!-- Trivia -->
+        <section id="trivia" class="section">
+            <h2>Trivia</h2>
+            <p class="section__lead">
+                A few things you can learn with World Trivia — one short round at a time.
+            </p>
+
+            <div class="trivia-list">
+                <article class="trivia-item">
+                    <img src="assets/trivia-flags.svg" alt="Globe surrounded by national flags" width="150" height="150">
+                    <div class="trivia-item__body">
+                        <h3>Flags of the world</h3>
+                        <p>
+                            Recognise colours, symbols and stories behind the flags of more than
+                            190 countries. Start with the easy ones and work your way up.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="trivia-item">
+                    <img src="assets/trivia-wonders.svg" alt="Pyramids and ancient ruins under the sun" width="150" height="150">
+                    <div class="trivia-item__body">
+                        <h3>Ancient wonders</h3>
+                        <p>
+                            Travel back in time to Egypt, Greece and Mesopotamia. Discover who
+                            built the first cities and why some of their wonders disappeared.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="trivia-item">
+                    <img src="assets/trivia-space.svg" alt="Planet with a ring and stars" width="150" height="150">
+                    <div class="trivia-item__body">
+                        <h3>Space and science</h3>
+                        <p>
+                            From the first satellite to the newest telescopes — check what you
+                            really know about the planets, missions and the people behind them.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="trivia-item">
+                    <img src="assets/trivia-food.svg" alt="Bowl of food with chopsticks" width="150" height="150">
+                    <div class="trivia-item__body">
+                        <h3>Food around the world</h3>
+                        <p>
+                            Guess the country by its national dish, learn the origin of spices and
+                            find out which meals are served for breakfast on different continents.
+                        </p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Categories -->
+        <section id="categories" class="section">
+            <h2>Categories</h2>
+            <p class="section__lead">Choose a topic and jump straight into the leaderboard.</p>
+
+            <ul class="category-list">
+                <li><a href="#scores">Flags</a></li>
+                <li><a href="#scores">Capitals</a></li>
+                <li><a href="#scores">History</a></li>
+                <li><a href="#scores">Geography</a></li>
+                <li><a href="#scores">Science</a></li>
+                <li><a href="#scores">Art</a></li>
+                <li><a href="#scores">Sports</a></li>
+                <li><a href="#scores">Music</a></li>
+            </ul>
+        </section>
+
+        <!-- Scores -->
+        <section id="scores" class="section">
+            <h2>Scores</h2>
+            <p class="section__lead">Top players of the week. Can you reach the first place?</p>
+
+            <div class="table-wrap" role="region" aria-label="World Trivia scores table" tabindex="0">
+                <table>
+                    <caption>Top 5 players this week</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Rank</th>
+                            <th scope="col">Name</th>
+                            <th scope="col">Score</th>
+                            <th scope="col">Country</th>
+                            <th scope="col">Category</th>
+                            <th scope="col">Date</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td>Olivia</td>
+                            <td>9 800</td>
+                            <td>Poland</td>
+                            <td>Flags</td>
+                            <td>2026-11-28</td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td>Liam</td>
+                            <td>9 450</td>
+                            <td>Canada</td>
+                            <td>Capitals</td>
+                            <td>2026-11-27</td>
+                        </tr>
+                        <tr>
+                            <td>3</td>
+                            <td>Emma</td>
+                            <td>9 120</td>
+                            <td>Japan</td>
+                            <td>History</td>
+                            <td>2026-11-26</td>
+                        </tr>
+                        <tr>
+                            <td>4</td>
+                            <td>Noah</td>
+                            <td>8 875</td>
+                            <td>Brazil</td>
+                            <td>Geography</td>
+                            <td>2026-11-25</td>
+                        </tr>
+                        <tr>
+                            <td>5</td>
+                            <td>Ava</td>
+                            <td>8 600</td>
+                            <td>Australia</td>
+                            <td>Science</td>
+                            <td>2026-11-24</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Subscribe -->
+        <section id="subscribe" class="section subscribe">
+            <h2>Subscribe</h2>
+            <p>
+                Get the <strong>Puzzle of the Day</strong> in your inbox every morning.
+                One short question, one new fact — no spam.
+            </p>
+            <button type="button" class="pulse-btn" aria-describedby="subscribe-help">
+                Puzzle of the Day
+            </button>
+            <p id="subscribe-help" class="visually-hidden">
+                Activates the daily puzzle subscription.
+            </p>
+        </section>
+
+        <!-- Contact -->
+        <section id="contact" class="section">
+            <h2>Contact</h2>
+            <p class="section__lead">
+                Have a question, a suggestion or a tricky trivia fact? Write to us.
+            </p>
+
+            <form class="contact-form" action="#" method="post">
+                <label for="name">Name</label>
+                <input id="name" name="name" type="text" autocomplete="name" placeholder="Your name" required>
+
+                <label for="email">Email</label>
+                <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+
+                <label for="message">Message</label>
+                <textarea id="message" name="message" rows="5" placeholder="Tell us what is on your mind" required></textarea>
+
+                <button type="submit" class="submit-btn">Send message</button>
+            </form>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <p>© 2026 World Trivia. All rights reserved.</p>
+
+            <nav aria-label="Footer navigation">
+                <a href="#home">Home</a>
+                <a href="#trivia">Trivia</a>
+                <a href="#scores">Scores</a>
+                <a href="#contact">Contact</a>
+                <a href="../index.html">Course page</a>
+            </nav>
+        </div>
+    </footer>
+
+</body>
+</html>
