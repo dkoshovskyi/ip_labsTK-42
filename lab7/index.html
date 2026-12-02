@@ -3,117 +3,117 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Лабораторна робота 7 - Варіант 1</title>
-    
+    <title>Лабораторна робота №7 — Flexbox, Grid, адаптивні новини</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <!-- Варіант 1: селектор header#events_container -->
+    <!-- Варіант 1: header#events_container -->
     <header id="events_container">
-        <div class="logo">Львівська політехніка</div>
-        <nav>
-            <a href="#">Головна</a>
-            <a href="#">Події</a>
-            <a href="#">Контакти</a>
+        <a class="logo" href="../index.html">Львівська політехніка</a>
+        <nav aria-label="Головна навігація">
+            <a href="../index.html">Головна</a>
+            <a href="#news">Новини</a>
+            <a href="#news">Події</a>
+            <a href="#contacts">Контакти</a>
         </nav>
     </header>
 
     <main>
-        <div class="main-container">
-            <h2 class="section-title">Новини університету</h2>
-            
+        <div class="main-container" id="news">
+            <div class="section-header">
+                <p class="section-kicker">Останні оновлення</p>
+                <h1 class="section-title">Новини університету</h1>
+            </div>
+
             <div class="news-grid">
-                <!-- Картка 1 -->
-                <div class="news-item">
+                <article class="news-item">
                     <div class="news-image-wrap">
-                        <img src="img/news1.jpg" alt="Новина 1">
-                        <div class="news-date">25 ЛЮТ. 2026, 09:05</div>
+                        <img src="img/news1.jpg" alt="Візит-лекція від студентів ОНП «Архітектура та містобудування»" loading="lazy">
+                        <time class="news-date" datetime="2026-12-02T17:06">02 ГРУД. 2026, 17:06</time>
                     </div>
                     <div class="news-content">
-                        <a href="#" class="news-title">Студентка ІМФН Софія Гладун про участь у зимовій школі ICMU Constructive Approximation...</a>
+                        <h2 class="news-title"><a href="#">Візит-лекція від студентів ОНП «Архітектура та містобудування»</a></h2>
                     </div>
-                </div>
+                </article>
 
-                <!-- Картка 2 -->
-                <div class="news-item">
+                <article class="news-item">
                     <div class="news-image-wrap">
-                        <img src="img/news2.jpg" alt="Новина 2">
-                        <div class="news-date">24 ЛЮТ. 2026, 17:10</div>
+                        <img src="img/news2.jpg" alt="Лекція за участю діючого військовослужбовця" loading="lazy">
+                        <time class="news-date" datetime="2026-12-02T16:43">02 ГРУД. 2026, 16:43</time>
                     </div>
                     <div class="news-content">
-                        <a href="#" class="news-title">Лекція-презентація «Життя і проєкти архітектора Олександра Вартересевича...</a>
+                        <h2 class="news-title"><a href="#">У межах проєкту «100 Військових Лекторів» відбулася лекція за участю діючого військовослужбовця</a></h2>
                     </div>
-                </div>
+                </article>
 
-                <!-- Картка 3 -->
-                <div class="news-item">
+                <article class="news-item">
                     <div class="news-image-wrap">
-                        <img src="img/news3.jpg" alt="Новина 3">
-                        <div class="news-date">24 ЛЮТ. 2026, 14:58</div>
+                        <img src="img/news3.jpeg" alt="Студентки-консультантки Юридичної клініки на конференції" loading="lazy">
+                        <time class="news-date" datetime="2026-12-02T16:29">02 ГРУД. 2026, 16:29</time>
                     </div>
                     <div class="news-content">
-                        <a href="#" class="news-title">У Львівській політехніці – фотовиставка «Андрій Парубій веде нас в бій!»</a>
+                        <h2 class="news-title"><a href="#">Студентки-консультантки Юридичної клініки взяли участь у всеукраїнській конференції</a></h2>
                     </div>
-                </div>
+                </article>
 
-                <!-- Картка 4 -->
-                <div class="news-item">
+                <article class="news-item">
                     <div class="news-image-wrap">
-                        <img src="img/news4.jpg" alt="Новина 4">
-                        <div class="news-date">24 ЛЮТ. 2026, 11:36</div>
+                        <img src="img/news4.jpg" alt="Співпраця Львівської політехніки з Інсбруцьким університетом" loading="lazy">
+                        <time class="news-date" datetime="2026-12-02T15:50">02 ГРУД. 2026, 15:50</time>
                     </div>
                     <div class="news-content">
-                        <a href="#" class="news-title">Центр гуманітарної допомоги Львівської політехніки передав автомобіль...</a>
+                        <h2 class="news-title"><a href="#">Налагодження співпраці Львівської політехніки з Інсбруцьким університетом імені Леопольда і Франца</a></h2>
                     </div>
-                </div>
+                </article>
 
-                <!-- Картка 5 -->
-                <div class="news-item">
+                <article class="news-item">
                     <div class="news-image-wrap">
-                        <img src="img/news5.jpg" alt="Новина 5">
-                        <div class="news-date">24 ЛЮТ. 2026, 09:09</div>
+                        <img src="img/news5.png" alt="Відкрита лекція за участю Ірини Коновалюк" loading="lazy">
+                        <time class="news-date" datetime="2026-12-02T15:37">02 ГРУД. 2026, 15:37</time>
                     </div>
                     <div class="news-content">
-                        <a href="#" class="news-title">Науковці НДЛ-26 Львівської політехніки створюють матеріали майбутнього...</a>
+                        <h2 class="news-title"><a href="#">На кафедрі ММП відбулася відкрита лекція за участю Ірини Коновалюк</a></h2>
                     </div>
-                </div>
+                </article>
 
-                <!-- Картка 6 -->
-                <div class="news-item">
+                <article class="news-item">
                     <div class="news-image-wrap">
-                        <img src="img/news6.jpg" alt="Новина 6">
-                        <div class="news-date">23 ЛЮТ. 2026, 17:07</div>
+                        <img src="img/news6.jpg" alt="Круглий стіл кафедри обліку та аналізу" loading="lazy">
+                        <time class="news-date" datetime="2026-12-02T15:15">02 ГРУД. 2026, 15:15</time>
                     </div>
                     <div class="news-content">
-                        <a href="#" class="news-title">Затверджено календарний план ІІ туру олімпіади для школярів «Майбутнє з Політехнікою»</a>
+                        <h2 class="news-title"><a href="#">Кафедра ОА провела круглий стіл «Історія вивчення обліково-економічних дисциплін»</a></h2>
                     </div>
-                </div>
+                </article>
 
-                <!-- Картка 7 -->
-                <div class="news-item">
+                <article class="news-item">
                     <div class="news-image-wrap">
-                        <img src="img/news7.jpg" alt="Новина 7">
-                        <div class="news-date">23 ЛЮТ. 2026, 15:12</div>
+                        <img src="img/news7.jpg" alt="Ознайомлення учнівської молоді з ІАРД" loading="lazy">
+                        <time class="news-date" datetime="2026-12-02T14:52">02 ГРУД. 2026, 14:52</time>
                     </div>
                     <div class="news-content">
-                        <a href="#" class="news-title">В Університеті відбулася міжнародна конференція з радіоелектроніки...</a>
+                        <h2 class="news-title"><a href="#">Ознайомлення учнівської молоді з Інститутом архітектури та дизайну</a></h2>
                     </div>
-                </div>
+                </article>
 
-                <!-- Картка 8 -->
-                <div class="news-item">
+                <article class="news-item">
                     <div class="news-image-wrap">
-                        <img src="img/news8.jpg" alt="Новина 8">
-                        <div class="news-date">23 ЛЮТ. 2026, 12:12</div>
+                        <img src="img/news8.jpg" alt="Міжнародна студентська конференція про професійну мобільність" loading="lazy">
+                        <time class="news-date" datetime="2026-12-02T14:32">02 ГРУД. 2026, 14:32</time>
                     </div>
                     <div class="news-content">
-                        <a href="#" class="news-title">Людина з фотокамерою: відбувся вечір пам’яті знаного фотомитця...</a>
+                        <h2 class="news-title"><a href="#">У Львівській політехніці відбулася міжнародна студентська конференція про професійну мобільність</a></h2>
                     </div>
-                </div>
+                </article>
             </div>
         </div>
     </main>
+
+    <footer id="contacts">
+        <p>© 2026 Національний університет «Львівська політехніка»</p>
+        <a href="../index.html">← Повернутися на головну курсу</a>
+    </footer>
 
 </body>
 </html>
