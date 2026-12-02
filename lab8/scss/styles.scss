@@ -1,0 +1,337 @@
+// ============================================================
+// Lab 8 — SCSS: змінні, вкладеність, мапа брейкпоінтів і міксин
+// ============================================================
+
+@use "sass:map";
+
+// Кольори
+$primary-color: #1d2a3a;
+$secondary-color: #0056b3;
+$accent-color: #7cc4ff;
+$text-color: #242b33;
+$muted-color: #6c757d;
+$surface-color: #ffffff;
+$page-background: #f4f6f8;
+$border-color: #e0e0e0;
+
+// Розміри шрифтів
+$font-size-base: 16px;
+$font-size-small: 13px;
+$font-size-card-title: 15px;
+$font-size-heading: 30px;
+$font-size-logo: 22px;
+
+// Брейкпоінти
+$breakpoints: (
+    mobile: 576px,
+    tablet: 768px,
+    desktop: 1024px
+);
+
+// Міксин для медіа-запитів
+@mixin respond-to($breakpoint) {
+    @if map.has-key($breakpoints, $breakpoint) {
+        @media (min-width: map.get($breakpoints, $breakpoint)) {
+            @content;
+        }
+    } @else {
+        @warn "Невідомий брейкпоінт: #{$breakpoint}";
+    }
+}
+
+// ============================================================
+// Базові стилі
+// ============================================================
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, "Segoe UI", sans-serif;
+    font-size: $font-size-base;
+    color: $text-color;
+    background-color: $page-background;
+    line-height: 1.5;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+// ============================================================
+// Header — Flexbox
+// ============================================================
+
+header#events_container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 15px 20px;
+    background-color: $primary-color;
+    color: $surface-color;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+
+    .logo {
+        color: $surface-color;
+        font-size: $font-size-logo;
+        font-weight: 700;
+        text-decoration: none;
+        white-space: nowrap;
+        transition: color 0.2s ease-in-out;
+
+        &:hover {
+            color: $accent-color;
+        }
+    }
+
+    nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+        gap: 14px;
+
+        a {
+            color: $surface-color;
+            text-decoration: none;
+            font-size: 15px;
+            transition: color 0.2s ease-in-out;
+
+            &:hover {
+                color: $accent-color;
+                text-decoration: underline;
+                text-underline-offset: 4px;
+            }
+        }
+    }
+
+    @include respond-to(tablet) {
+        flex-direction: row;
+        justify-content: space-between;
+        gap: 20px;
+        padding: 15px 40px;
+        text-align: left;
+
+        nav {
+            flex-wrap: nowrap;
+            justify-content: flex-start;
+            gap: 22px;
+        }
+    }
+}
+
+// ============================================================
+// Основний контент
+// ============================================================
+
+main {
+    padding: 20px 10px 10px;
+
+    .main-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 18px;
+        background-color: $surface-color;
+        border-radius: 10px;
+        box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
+
+        @include respond-to(tablet) {
+            padding: 25px;
+        }
+    }
+}
+
+.section-header {
+    margin-bottom: 25px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid #003366;
+
+    .section-kicker {
+        margin: 0 0 4px;
+        color: $muted-color;
+        font-size: $font-size-small;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+    }
+
+    .section-title {
+        margin: 0;
+        color: #003366;
+        font-size: 24px;
+        line-height: 1.2;
+
+        @include respond-to(tablet) {
+            font-size: $font-size-heading;
+        }
+    }
+}
+
+// ============================================================
+// Сітка новин — CSS Grid + 3 брейкпоінти
+// ============================================================
+
+.news-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+
+    @include respond-to(tablet) {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    @include respond-to(desktop) {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+.news-item {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background-color: $surface-color;
+    border: 1px solid $border-color;
+    border-radius: 8px;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    animation: card-appear 0.5s ease both;
+
+    &:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.14);
+
+        .news-image-wrap img {
+            transform: scale(1.06);
+        }
+    }
+
+    .news-image-wrap {
+        position: relative;
+        overflow: hidden;
+        aspect-ratio: 16 / 10;
+        background-color: #dfe5ea;
+
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.35s ease;
+        }
+    }
+
+    .news-date {
+        position: absolute;
+        left: 10px;
+        bottom: 10px;
+        padding: 4px 9px;
+        border-radius: 3px;
+        background-color: rgba(33, 37, 41, 0.85);
+        color: $surface-color;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.03em;
+    }
+
+    .news-content {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        padding: 15px;
+    }
+
+    .news-title {
+        margin: 0;
+        font-size: $font-size-card-title;
+        line-height: 1.45;
+
+        a {
+            color: $secondary-color;
+            font-weight: 600;
+            text-decoration: none;
+            transition: color 0.2s ease-in-out;
+
+            &:hover {
+                color: #003366;
+                text-decoration: underline;
+            }
+        }
+    }
+}
+
+// ============================================================
+// Footer
+// ============================================================
+
+footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px 25px 30px;
+    color: $muted-color;
+    font-size: 14px;
+    text-align: center;
+
+    p {
+        margin: 0;
+    }
+
+    a {
+        color: $secondary-color;
+        text-decoration: none;
+
+        &:hover {
+            text-decoration: underline;
+        }
+    }
+
+    @include respond-to(tablet) {
+        flex-direction: row;
+        justify-content: space-between;
+        text-align: left;
+    }
+}
+
+// ============================================================
+// Анімація
+// ============================================================
+
+@keyframes card-appear {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .news-item,
+    .news-item .news-image-wrap img {
+        animation: none;
+        transition: none;
+    }
+
+    .news-item:hover {
+        transform: none;
+    }
+}
