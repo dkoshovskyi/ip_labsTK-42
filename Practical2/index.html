@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Monito — a pet adoption landing page built from the Figma Landing Page UI Kit (Home variant).">
-    <title>Monito — One more friend, thousands more fun</title>
+    <meta name="description" content="PETWORLD — Pet Store & Beyond. A pet store landing page built from the Figma Landing Page UI Kit (Pets variant).">
+    <title>PETWORLD — Pet Store &amp; Beyond</title>
 
     <!-- Google Fonts: Poppins -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -17,21 +17,30 @@
 
     <a class="skip-link" href="#main">Skip to content</a>
 
-    <!-- Header: logo, navigation, call-to-action -->
-    <header class="header">
-        <div class="header__box">
-            <a class="header__logo" href="#home" aria-label="Monito home">
-                <img src="assets/logo.png" alt="Monito logo" width="115" height="40">
+    <!-- Header: logo, navigation menu, call-to-action -->
+    <header class="topbar">
+        <div class="topbar__inner">
+            <a class="logo" href="#home" aria-label="PETWORLD home">
+                <span class="logo__mark" aria-hidden="true">
+                    <img class="logo__bag" src="assets/logo-mark.png" alt="">
+                    <img class="logo__stripe" src="assets/logo-stripe.png" alt="">
+                    <span class="logo__weight">12kg</span>
+                </span>
+                <span class="logo__text">PETWORLD</span>
             </a>
 
-            <nav class="header__nav" aria-label="Main navigation">
+            <nav class="topbar__nav" aria-label="Main navigation">
                 <a href="#home">Home</a>
+                <a href="#video">Video</a>
                 <a href="#features">Features</a>
-                <a href="#about">About</a>
+                <a href="#reviews">Reviews</a>
                 <a href="#contact">Contact</a>
             </nav>
 
-            <a class="btn btn--primary header__cta" href="#contact">Join the community</a>
+            <div class="topbar__actions">
+                <a class="topbar__signup" href="#contact">Sign Up</a>
+                <a class="btn btn--blue" href="#contact">Log in</a>
+            </div>
         </div>
     </header>
 
@@ -39,118 +48,150 @@
 
         <!-- Hero section -->
         <section class="hero" id="home">
-            <img class="hero__shape hero__shape--1" src="assets/shape-1.svg" alt="" aria-hidden="true">
-            <img class="hero__shape hero__shape--2" src="assets/shape-2.svg" alt="" aria-hidden="true">
-            <img class="hero__shape hero__shape--3" src="assets/shape-3.svg" alt="" aria-hidden="true">
-            <img class="hero__shape hero__shape--4" src="assets/shape-4.svg" alt="" aria-hidden="true">
-
-            <div class="hero__box">
-                <div class="hero__content">
-                    <p class="hero__eyebrow">Welcome to Monito</p>
-                    <h1 class="hero__title">
-                        <span>One more friend</span>
-                        <span>Thousands more fun!</span>
-                    </h1>
-                    <p class="hero__text">
-                        Having a pet means you have more joy, a new friend, a happy person who
-                        will always be with you to have fun. We have 200+ different pets that
-                        can meet your needs!
-                    </p>
-                    <div class="hero__buttons">
-                        <a class="btn btn--outline" href="#features">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                                <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
-                                <path d="M10 8.5 16 12l-6 3.5v-7Z" fill="currentColor"/>
-                            </svg>
-                            View Intro
-                        </a>
-                        <a class="btn btn--primary" href="#features">Explore Now</a>
-                    </div>
-                </div>
-
-                <div class="hero__media">
-                    <img src="assets/hero.png" alt="Happy pets looking for a new home" width="910" height="611">
-                </div>
+            <div class="hero__inner">
+                <h1 class="hero__title">Pet Store &amp; Beyond</h1>
+                <p class="hero__subtitle">
+                    Fresh ingredients slowly baked into our super delicious food.
+                    Available in a range of delicious flavours, delivered to your door.
+                </p>
+                <a class="btn btn--yellow" href="#features">Get Started</a>
             </div>
+        </section>
+
+        <!-- Video section -->
+        <section class="video" id="video" aria-label="Presentation video">
+            <div class="video__frame">
+                <img class="video__poster" src="assets/video-poster.jpg"
+                     alt="A happy dog waiting for its PETWORLD meal" width="765" height="460">
+                <a class="video__play"
+                   href="https://cdn.animaapp.com/projects/60d876f00b85a9c710f9b3a3/files/pexels-yaroslav-shuraev-9632184.mp4"
+                   target="_blank" rel="noopener"
+                   aria-label="Play the PETWORLD presentation video">
+                    <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">
+                        <path d="M8 5v14l11-7z" fill="currentColor"></path>
+                    </svg>
+                </a>
+            </div>
+        </section>
+
+        <!-- Brand logos -->
+        <section class="logos" aria-label="Brands that trust PETWORLD">
+            <img class="logos__image" src="assets/logos.svg"
+                 alt="Nestlé, Apple, Beco, Amazon, Google, Walmart, Aol, Petco, Good Housekeeping and DHL logos"
+                 width="935" height="145">
         </section>
 
         <!-- Features section -->
         <section class="features" id="features">
-            <div class="features__intro" id="about">
-                <p class="features__eyebrow">Why Monito</p>
-                <h2 class="features__title">Everything your new friend needs</h2>
-                <p class="features__lead">
-                    We help you find a pet that fits your lifestyle — and we stay by your side
-                    after adoption, too.
-                </p>
-            </div>
-
+            <h2 class="visually-hidden">What we offer</h2>
             <div class="features__grid">
                 <article class="feature">
-                    <div class="feature__icon">
-                        <img src="assets/icon-adopt.svg" alt="" aria-hidden="true">
-                    </div>
-                    <h3 class="feature__title">Safe adoption</h3>
+                    <span class="feature__icon">
+                        <img src="assets/icon-food.png" alt="" width="70" height="46">
+                    </span>
+                    <h3 class="feature__title">Best quality pet food</h3>
                     <p class="feature__text">
-                        Every pet is health-checked and matched with a caring family.
+                        Super delicious food. Available in a range of delicious flavors.
                     </p>
                 </article>
 
                 <article class="feature">
-                    <div class="feature__icon">
-                        <img src="assets/icon-health.svg" alt="" aria-hidden="true">
-                    </div>
-                    <h3 class="feature__title">Vet-approved care</h3>
+                    <span class="feature__icon">
+                        <img src="assets/icon-toys.png" alt="" width="70" height="64">
+                    </span>
+                    <h3 class="feature__title">Toys &amp; Accessories</h3>
                     <p class="feature__text">
-                        Vaccination records and professional health guidance for every pet.
+                        Soft toys, chew toys, and rope toys. Strong, interactive, and fun.
                     </p>
                 </article>
 
                 <article class="feature">
-                    <div class="feature__icon">
-                        <img src="assets/icon-variety.svg" alt="" aria-hidden="true">
-                    </div>
-                    <h3 class="feature__title">200+ breeds</h3>
+                    <span class="feature__icon">
+                        <img src="assets/icon-medical.png" alt="" width="70" height="70">
+                    </span>
+                    <h3 class="feature__title">Pets medical care</h3>
                     <p class="feature__text">
-                        From tiny poodles to big malamutes — find the friend that fits you.
+                        You can get a wide range of great treatments for your dog.
                     </p>
                 </article>
 
                 <article class="feature">
-                    <div class="feature__icon">
-                        <img src="assets/icon-support.svg" alt="" aria-hidden="true">
-                    </div>
-                    <h3 class="feature__title">Lifetime support</h3>
+                    <span class="feature__icon">
+                        <img src="assets/icon-grooming.png" alt="" width="70" height="58">
+                    </span>
+                    <h3 class="feature__title">Full service grooming</h3>
                     <p class="feature__text">
-                        Our team stays in touch and helps after adoption, whenever you need us.
+                        It's the right time to groom your dog with a variety of treatments.
                     </p>
                 </article>
             </div>
         </section>
 
+        <!-- User feedback -->
+        <section class="reviews" id="reviews" aria-label="Customer feedback">
+            <figure class="review">
+                <img class="review__quote" src="assets/quote-icon.png"
+                     alt="" aria-hidden="true" width="62" height="46">
+                <blockquote class="review__text">
+                    We love using 'PETWORLD' products. Environmentally friendly and sustainable.
+                    We have the sustainable dog bowls and regularly use the mint scented poo bags
+                    which were all such great value for money.
+                </blockquote>
+                <figcaption class="review__author">Dylan Shaw</figcaption>
+            </figure>
+        </section>
+
+        <!-- Call to action -->
+        <section class="cta" id="contact">
+            <h2 class="cta__title">Let&rsquo;s talk, woof!</h2>
+            <p class="cta__subtitle">
+                You can ask us questions about your pet, and we will be happy to answer you!
+            </p>
+            <a class="btn btn--yellow" href="mailto:hello@petworld.example">Contact us</a>
+        </section>
+
     </main>
 
-    <!-- Footer: copyright and links -->
-    <footer class="footer" id="contact">
-        <div class="footer__box">
-            <div class="footer__brand">
-                <a class="footer__logo" href="#home">Monito</a>
-                <p class="footer__tagline">
-                    One more friend, thousands more fun. Adopt a pet and give a loving home.
-                </p>
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer__inner">
+            <a class="logo" href="#home" aria-label="PETWORLD home">
+                <span class="logo__mark" aria-hidden="true">
+                    <img class="logo__bag" src="assets/logo-mark.png" alt="">
+                    <img class="logo__stripe" src="assets/logo-stripe.png" alt="">
+                    <span class="logo__weight">12kg</span>
+                </span>
+                <span class="logo__text">PETWORLD</span>
+            </a>
+
+            <div class="footer__meta">
+                <span class="footer__copyright">&copy; PETWORLD 2022</span>
+                <a href="#home">Privacy policy</a>
+                <a href="#home">Terms of use</a>
             </div>
 
-            <nav class="footer__nav" aria-label="Footer navigation">
-                <a href="#home">Home</a>
-                <a href="#features">Features</a>
-                <a href="#about">About</a>
-                <a href="mailto:hello@monito.example">Contact</a>
-            </nav>
-        </div>
-
-        <div class="footer__bottom">
-            <p>© 2026 Monito. All rights reserved.</p>
-            <a href="../index.html">← Back to course page</a>
+            <ul class="footer__socials" aria-label="Social media">
+                <li>
+                    <a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="PETWORLD on Facebook">
+                        <img src="assets/social-facebook.png" alt="" width="30" height="30">
+                    </a>
+                </li>
+                <li>
+                    <a href="https://www.linkedin.com/" target="_blank" rel="noopener" aria-label="PETWORLD on LinkedIn">
+                        <img src="assets/social-linkedin.png" alt="" width="30" height="30">
+                    </a>
+                </li>
+                <li>
+                    <a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="PETWORLD on Instagram">
+                        <img src="assets/social-instagram.png" alt="" width="30" height="30">
+                    </a>
+                </li>
+                <li>
+                    <a href="https://twitter.com/" target="_blank" rel="noopener" aria-label="PETWORLD on Twitter">
+                        <img src="assets/social-twitter.png" alt="" width="30" height="30">
+                    </a>
+                </li>
+            </ul>
         </div>
     </footer>
 

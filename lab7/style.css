@@ -21,7 +21,7 @@ img {
 }
 
 /* Header — Flexbox */
-header#events_container {
+header#hero_container {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -35,7 +35,7 @@ header#events_container {
     box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
 }
 
-header#events_container .logo {
+header#hero_container .logo {
     color: #ffffff;
     font-size: 22px;
     font-weight: 700;
@@ -44,24 +44,24 @@ header#events_container .logo {
     transition: color 0.2s ease-in-out;
 }
 
-header#events_container .logo:hover {
+header#hero_container .logo:hover {
     color: #7cc4ff;
 }
 
-header#events_container nav {
+header#hero_container nav {
     display: flex;
     align-items: center;
     gap: 22px;
 }
 
-header#events_container nav a {
+header#hero_container nav a {
     color: #ffffff;
     text-decoration: none;
     font-size: 15px;
     transition: color 0.2s ease-in-out;
 }
 
-header#events_container nav a:hover {
+header#hero_container nav a:hover {
     color: #7cc4ff;
     text-decoration: underline;
     text-underline-offset: 4px;
@@ -235,14 +235,14 @@ footer a:hover {
 
 /* Mobile: up to 767px — 1 column */
 @media (max-width: 767px) {
-    header#events_container {
+    header#hero_container {
         flex-direction: column;
         gap: 12px;
         padding: 15px 20px;
         text-align: center;
     }
 
-    header#events_container nav {
+    header#hero_container nav {
         flex-wrap: wrap;
         justify-content: center;
         gap: 14px;
