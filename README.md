@@ -1,2 +1,2 @@
-git config --local user.name "killside08"
-git config --local user.email "mmakohin2023@itcollege.lviv.ua"
+git config --local user.name "dkoshovskyi"
+git config --local user.email "dkoshovskyi2023@itcollege.lviv.ua"
