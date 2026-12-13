@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Лабораторна робота №10 — Робота з циклами в JavaScript</title>
+    <style>
+        :root {
+            --blue: #2563eb;
+            --blue-dark: #1d4ed8;
+            --text: #1f2937;
+            --muted: #4b5563;
+            --border: #e5e7eb;
+            --bg: #f9fafb;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            padding: 40px 20px 60px;
+            font-family: Arial, "Segoe UI", sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background: #ffffff;
+        }
+
+        .wrap {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            margin: 0 0 4px;
+            font-size: 30px;
+            line-height: 1.25;
+        }
+
+        h2 {
+            margin: 0 0 8px;
+            font-size: 20px;
+        }
+
+        .lead {
+            margin: 0 0 24px;
+            color: var(--muted);
+            font-size: 17px;
+        }
+
+        a { color: var(--blue); }
+
+        code, kbd {
+            padding: 2px 6px;
+            border-radius: 4px;
+            background: #f3f4f6;
+            font-family: Consolas, "Courier New", monospace;
+            font-size: 0.95em;
+        }
+
+        .note {
+            margin: 0 0 28px;
+            padding: 14px 18px;
+            border-left: 4px solid var(--blue);
+            border-radius: 6px;
+            background: #eff6ff;
+        }
+
+        .card {
+            margin-bottom: 22px;
+            padding: 22px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: #ffffff;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+        }
+
+        .card p { margin: 0 0 14px; }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 11px 20px;
+            border: 0;
+            border-radius: 8px;
+            color: #ffffff;
+            background: var(--blue);
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.15s ease, transform 0.05s ease;
+        }
+
+        .btn:hover { background: var(--blue-dark); }
+        .btn:active { transform: translateY(1px); }
+        .btn:focus-visible { outline: 3px solid #93c5fd; outline-offset: 2px; }
+
+        .output {
+            display: none;
+            margin: 16px 0 0;
+            padding: 16px;
+            max-height: 460px;
+            overflow: auto;
+            border-radius: 8px;
+            background: #0f172a;
+            color: #e2e8f0;
+            font-family: Consolas, "Courier New", monospace;
+            font-size: 14px;
+            line-height: 1.5;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+
+        .output.has-result { display: block; }
+
+        footer {
+            margin-top: 40px;
+            padding-top: 16px;
+            border-top: 1px solid var(--border);
+            color: var(--muted);
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="wrap">
+        <header>
+            <p><a href="../index.html">← На головну</a></p>
+            <h1>Лабораторна робота №10</h1>
+            <p class="lead">Робота з циклами в JavaScript — варіант 2</p>
+        </header>
+
+        <main>
+            <div class="note">
+                <strong>Як перевірити:</strong> натисніть кнопку потрібного завдання — з’явиться діалогове вікно
+                <code>prompt()</code> для введення даних. Результат дублюється на сторінці та у консолі
+                (<kbd>F12</kbd> → <strong>Console</strong>). Ті самі дії можна викликати з консолі:
+                <code>lab10.task1()</code>, <code>lab10.task2()</code>, <code>lab10.task3()</code>.
+            </div>
+
+            <section class="card">
+                <h2>Завдання 1. Матриця з 1 та 0 розміром n×n</h2>
+                <p>
+                    Програма запитує розмір <code>n</code> і будує матрицю <code>n×n</code> у шаховому порядку,
+                    де цифри 1 та 0 чергуються (перший елемент — 1). Використано вкладені цикли <code>for</code>.
+                </p>
+                <button type="button" class="btn" id="btn1">Запустити завдання 1</button>
+                <pre class="output" id="out1"></pre>
+            </section>
+
+            <section class="card">
+                <h2>Завдання 2. Числовий (геометричний) ряд та його сума</h2>
+                <p>
+                    Користувач вводить перший елемент <code>a</code>, співвідношення <code>r</code> та кількість
+                    членів <code>n</code>. Програма виводить ряд <code>a + a·r + a·r² + … + a·r<sup>n−1</sup></code>
+                    і обчислює його суму.
+                </p>
+                <button type="button" class="btn" id="btn2">Запустити завдання 2</button>
+                <pre class="output" id="out2"></pre>
+            </section>
+
+            <section class="card">
+                <h2>Завдання 3. Калькулятор у нескінченному циклі</h2>
+                <p>
+                    Користувач вводить операцію (<code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>,
+                    <code>%</code>) та два числа. Операція обирається через <code>switch</code> у циклі
+                    <code>while (true)</code>, який завершується, коли замість операції ввести <code>end</code>.
+                </p>
+                <button type="button" class="btn" id="btn3">Запустити завдання 3</button>
+                <pre class="output" id="out3"></pre>
+            </section>
+        </main>
+
+        <footer>
+            Варіант 2 · Програмування в інтернет · Лабораторна робота №10
+        </footer>
+    </div>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
