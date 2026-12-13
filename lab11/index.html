@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Лабораторна робота №11 — Робота з функціями та функціональними виразами</title>
+    <style>
+        :root {
+            --blue: #2563eb;
+            --blue-dark: #1d4ed8;
+            --text: #1f2937;
+            --muted: #4b5563;
+            --border: #e5e7eb;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            padding: 40px 20px 60px;
+            font-family: Arial, "Segoe UI", sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background: #ffffff;
+        }
+
+        .wrap {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            margin: 0 0 4px;
+            font-size: 30px;
+            line-height: 1.25;
+        }
+
+        h2 {
+            margin: 0 0 8px;
+            font-size: 20px;
+        }
+
+        .lead {
+            margin: 0 0 24px;
+            color: var(--muted);
+            font-size: 17px;
+        }
+
+        a { color: var(--blue); }
+
+        code, kbd {
+            padding: 2px 6px;
+            border-radius: 4px;
+            background: #f3f4f6;
+            font-family: Consolas, "Courier New", monospace;
+            font-size: 0.95em;
+        }
+
+        .note {
+            margin: 0 0 28px;
+            padding: 14px 18px;
+            border-left: 4px solid var(--blue);
+            border-radius: 6px;
+            background: #eff6ff;
+        }
+
+        .card {
+            margin-bottom: 22px;
+            padding: 22px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: #ffffff;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+        }
+
+        .card p { margin: 0 0 14px; }
+
+        .hint {
+            margin: 0 0 14px;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 11px 20px;
+            border: 0;
+            border-radius: 8px;
+            color: #ffffff;
+            background: var(--blue);
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.15s ease, transform 0.05s ease;
+        }
+
+        .btn:hover { background: var(--blue-dark); }
+        .btn:active { transform: translateY(1px); }
+        .btn:focus-visible { outline: 3px solid #93c5fd; outline-offset: 2px; }
+
+        .output {
+            margin: 16px 0 0;
+            padding: 16px;
+            max-height: 460px;
+            overflow: auto;
+            border-radius: 8px;
+            background: #0f172a;
+            color: #e2e8f0;
+            font-family: Consolas, "Courier New", monospace;
+            font-size: 14px;
+            line-height: 1.5;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+
+        footer {
+            margin-top: 40px;
+            padding-top: 16px;
+            border-top: 1px solid var(--border);
+            color: var(--muted);
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="wrap">
+        <header>
+            <p><a href="../index.html">← На головну</a></p>
+            <h1>Лабораторна робота №11</h1>
+            <p class="lead">Робота з функціями та функціональними виразами у JavaScript — варіант 2</p>
+        </header>
+
+        <main>
+            <div class="note">
+                <strong>Як перевірити:</strong> натисніть кнопку потрібного завдання — з’явиться діалогове вікно
+                <code>prompt()</code> для введення даних. Результат дублюється на сторінці та у консолі
+                (<kbd>F12</kbd> → <strong>Console</strong>). Функції також доступні з консолі:
+                <code>lab11.findMax(3, 7)</code>, <code>lab11.subtract(10, 4)</code>,
+                <code>lab11.sqrt(49)</code>, <code>lab11.geometricProgression(4, 2, 3)</code>,
+                <code>lab11.createDivider(2)(10)</code>, <code>lab11.processSet(new Set([1, 2, 3]), console.log)</code>.
+            </div>
+
+            <section class="card">
+                <h2>Завдання 1. Іменована функція findMax(a, b)</h2>
+                <p>Знаходить максимальне з двох чисел. Оголошена як <strong>named function</strong> (function declaration) і доступна до місця оголошення завдяки hoisting.</p>
+                <p class="hint">Демонстрація: <code>findMax(3, 7)</code>, <code>findMax(-5, -2)</code>.</p>
+                <button type="button" class="btn" id="btn1">Запустити завдання 1</button>
+                <pre class="output" id="out1"></pre>
+            </section>
+
+            <section class="card">
+                <h2>Завдання 2. Функціональний вираз subtract(a, b)</h2>
+                <p>Віднімає <code>b</code> від <code>a</code>. Реалізований як <strong>function expression</strong>: функція зберігається у змінній і не піднімається (hoisting не працює).</p>
+                <p class="hint">Демонстрація: <code>subtract(10, 4)</code>, <code>subtract(2.5, 0.5)</code>.</p>
+                <button type="button" class="btn" id="btn2">Запустити завдання 2</button>
+                <pre class="output" id="out2"></pre>
+            </section>
+
+            <section class="card">
+                <h2>Завдання 3. Стрілкова функція sqrt(n)</h2>
+                <p>Обчислює квадратний корінь з <code>n</code>. Реалізована як <strong>arrow function</strong> з коротким синтаксисом.</p>
+                <p class="hint">Демонстрація: <code>sqrt(49)</code>, <code>sqrt(2)</code>.</p>
+                <button type="button" class="btn" id="btn3">Запустити завдання 3</button>
+                <pre class="output" id="out3"></pre>
+            </section>
+
+            <section class="card">
+                <h2>Завдання 4. Рекурсивна функція geometricProgression(n, a, r)</h2>
+                <p>
+                    Обчислює суму перших <code>n</code> членів геометричної прогресії
+                    <code>a + a·r + a·r² + … + a·r<sup>n−1</sup></code>.
+                    Реалізована <strong>рекурсивно</strong>; результат перевіряється за формулою суми.
+                </p>
+                <p class="hint">Демонстрація: <code>geometricProgression(4, 2, 3)</code> → 2 + 6 + 18 + 54 = 80.</p>
+                <button type="button" class="btn" id="btn4">Запустити завдання 4</button>
+                <pre class="output" id="out4"></pre>
+            </section>
+
+            <section class="card">
+                <h2>Завдання 5. Замикання createDivider(divisor)</h2>
+                <p>
+                    Повертає функцію-дільник для переданого числа. Кожен виклик <code>createDivider()</code>
+                    створює незалежне <strong>замикання</strong>, яке зберігає власне значення <code>divisor</code>.
+                </p>
+                <p class="hint">Демонстрація: <code>createDivider(2)(10)</code> → 5, <code>createDivider(4)(10)</code> → 2.5.</p>
+                <button type="button" class="btn" id="btn5">Запустити завдання 5</button>
+                <pre class="output" id="out5"></pre>
+            </section>
+
+            <section class="card">
+                <h2>Завдання 6*. Функція processSet(set, callback)</h2>
+                <p>
+                    Застосовує колбек до кожного елемента множини <code>Set</code> через <code>set.forEach()</code>.
+                    Нижче — приклад використання: подвоєння елементів множини та збирання результату в масив.
+                </p>
+                <button type="button" class="btn" id="btn6">Запустити завдання 6</button>
+                <pre class="output" id="out6"></pre>
+            </section>
+        </main>
+
+        <footer>
+            Варіант 2 · Програмування в інтернет · Лабораторна робота №11
+        </footer>
+    </div>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
