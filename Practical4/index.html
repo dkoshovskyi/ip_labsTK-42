@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Практична робота №4 — Робота з об'єктами в JavaScript</title>
+    <style>
+        :root {
+            --green: #15803d;
+            --green-dark: #166534;
+            --text: #1f2937;
+            --muted: #4b5563;
+            --border: #e5e7eb;
+            --bg: #f8fafc;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            padding: 40px 20px 60px;
+            font-family: Arial, "Segoe UI", sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background: #ffffff;
+        }
+
+        .wrap {
+            max-width: 960px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            margin: 0 0 4px;
+            font-size: 30px;
+            line-height: 1.25;
+        }
+
+        h2 {
+            margin: 0 0 10px;
+            font-size: 20px;
+        }
+
+        .lead {
+            margin: 0 0 24px;
+            color: var(--muted);
+            font-size: 17px;
+        }
+
+        a { color: #2563eb; }
+
+        code, kbd {
+            padding: 2px 6px;
+            border-radius: 4px;
+            background: #f3f4f6;
+            font-family: Consolas, "Courier New", monospace;
+            font-size: 0.95em;
+        }
+
+        .note {
+            margin: 0 0 28px;
+            padding: 14px 18px;
+            border-left: 4px solid var(--green);
+            border-radius: 6px;
+            background: #f0fdf4;
+        }
+
+        .card {
+            margin-bottom: 22px;
+            padding: 22px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: #ffffff;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+        }
+
+        .card p { margin: 0 0 14px; }
+
+        .meta {
+            margin: 0 0 16px;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 11px 20px;
+            border: 0;
+            border-radius: 8px;
+            color: #ffffff;
+            background: var(--green);
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.15s ease, transform 0.05s ease;
+        }
+
+        .btn:hover { background: var(--green-dark); }
+        .btn:active { transform: translateY(1px); }
+        .btn:focus-visible { outline: 3px solid #86efac; outline-offset: 2px; }
+
+        .output {
+            margin: 16px 0 0;
+            padding: 16px;
+            max-height: 560px;
+            overflow: auto;
+            border-radius: 8px;
+            background: #0f172a;
+            color: #e2e8f0;
+            font-family: Consolas, "Courier New", monospace;
+            font-size: 14px;
+            line-height: 1.55;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+            margin-bottom: 22px;
+        }
+
+        .mini {
+            padding: 16px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            background: var(--bg);
+        }
+
+        .mini h3 {
+            margin: 0 0 8px;
+            font-size: 16px;
+        }
+
+        .mini ul {
+            margin: 0;
+            padding-left: 18px;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        footer {
+            margin-top: 40px;
+            padding-top: 16px;
+            border-top: 1px solid var(--border);
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        @media (max-width: 760px) {
+            .grid { grid-template-columns: 1fr; }
+            h1 { font-size: 26px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="wrap">
+        <header>
+            <p><a href="../index.html">← На головну</a></p>
+            <h1>Практична робота №4</h1>
+            <p class="lead">Робота з об'єктами в JavaScript. Прототипне наслідування — варіант 2 «Онлайн-магазин»</p>
+        </header>
+
+        <main>
+            <div class="note">
+                <strong>Як перевірити:</strong> відкрийте інструменти розробника
+                (<kbd>F12</kbd> або <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>I</kbd>) і перейдіть на вкладку
+                <strong>Console</strong>. Демонстрація виконується автоматично при завантаженні сторінки,
+                а також її можна запустити кнопкою нижче. Об'єкти доступні у консолі як
+                <code>shopDemo</code> (наприклад, <code>shopDemo.customer.viewOrders()</code>).
+            </div>
+
+            <div class="grid">
+                <section class="mini">
+                    <h3>Product</h3>
+                    <ul>
+                        <li>назва, ціна, категорія</li>
+                        <li><code>getInfo()</code> (прототип)</li>
+                        <li>успадковує <code>StoreEntity</code></li>
+                    </ul>
+                </section>
+                <section class="mini">
+                    <h3>Order</h3>
+                    <ul>
+                        <li>список товарів, загальна сума</li>
+                        <li><code>addProduct()</code> (прототип)</li>
+                        <li><code>getInfo()</code> (прототип)</li>
+                    </ul>
+                </section>
+                <section class="mini">
+                    <h3>Customer</h3>
+                    <ul>
+                        <li>ім'я, список замовлень</li>
+                        <li><code>addOrder()</code>, <code>viewOrders()</code></li>
+                        <li><code>getInfo()</code> (прототип)</li>
+                    </ul>
+                </section>
+            </div>
+
+            <section class="card">
+                <h2>Демонстрація роботи (тестові об'єкти)</h2>
+                <p>
+                    Створюються тестові товари, замовлення та клієнт. Показано додавання товарів до замовлення,
+                    підрахунок суми, додавання замовлень клієнту, перегляд замовлень і роботу прототипного наслідування.
+                </p>
+                <p class="meta">Код: <code>js/main.js</code> · Спільні методи винесені в прототип базового конструктора <code>StoreEntity</code>.</p>
+                <button type="button" class="btn" id="runDemo">Запустити демонстрацію</button>
+                <pre class="output" id="output">Завантаження демонстрації...</pre>
+            </section>
+        </main>
+
+        <footer>
+            Варіант 2 · Програмування в інтернет · Практична робота №4
+        </footer>
+    </div>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
